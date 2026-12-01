@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "hunt.yaml"
+# Estimated savings: ~2 min/run
+#
 # Repeat one test many times on a CI runner, optionally under AddressSanitizer,
 # to catch an intermittent failure seen in CI. Run it from the Actions tab
 # (workflow_dispatch) with the test, arguments and run count; it also runs with
@@ -40,6 +45,10 @@ on:
   pull_request:
     paths: ['.github/workflows/hunt.yaml']
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   hunt:
     timeout-minutes: 330
